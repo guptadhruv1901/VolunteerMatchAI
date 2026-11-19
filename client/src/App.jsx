@@ -36,6 +36,9 @@ import NgoAssistant from './pages/ngo/NgoAssistant';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminNgos from './pages/admin/AdminNgos';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminAuditLogs from './pages/admin/AdminAuditLogs';
 
 // Protected Route Guard Component
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -119,6 +122,9 @@ export default function App() {
             }
           >
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="ngos" element={<AdminNgos />} />
+            <Route path="users" element={<AdminUsers />} />
+            <Route path="audit-logs" element={<AdminAuditLogs />} />
           </Route>
 
           {/* Fallback */}

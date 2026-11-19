@@ -108,6 +108,32 @@ exports.toggleNgoVerification = async (req, res, next) => {
 };
 
 /**
+ * Admin updates user status (active / suspended)
+ * PUT /api/admin/users/:id/status
+ */
+exports.updateUserStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body;
+    if (!['active', 'pending', 'suspended'].includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid status' });
+    }
+
+    const user = await User.findByIdAndUpdate(req.params.id, { status }, { new: true });
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    res.status(200).json({
+      success: true,
+      user,
+      message: `User status updated to ${status}`,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
  * Get recommendation audit logs for AI fairness review
  * GET /api/admin/audit-logs
  */
