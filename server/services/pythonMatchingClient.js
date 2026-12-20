@@ -1,16 +1,22 @@
 const axios = require('axios');
 
-const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
-
 class PythonMatchingClient {
-  constructor() {
-    this.client = axios.create({
-      baseURL: PYTHON_SERVICE_URL,
+  getBaseUrl() {
+    return process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
+  }
+
+  getClient() {
+    return axios.create({
+      baseURL: this.getBaseUrl(),
       timeout: 8000,
       headers: {
         'Content-Type': 'application/json',
       },
     });
+  }
+
+  get client() {
+    return this.getClient();
   }
 
   /**
@@ -89,7 +95,7 @@ class PythonMatchingClient {
       });
       return res.data;
     } catch (err) {
-      console.warn(`[PythonMatchingClient] Service unavailable at ${PYTHON_SERVICE_URL}. Using deterministic fallback:`, err.message);
+      console.warn(`[PythonMatchingClient] Service unavailable at ${this.getBaseUrl()}. Using deterministic fallback:`, err.message);
       return this.deterministicLocalFallback(volunteerPayload, opportunityPayload);
     }
   }
